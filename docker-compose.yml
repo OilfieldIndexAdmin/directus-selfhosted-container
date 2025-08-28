@@ -1,0 +1,28 @@
+# docker-compose.yml (NEW, FINAL VERSION)
+# This version is configured to connect to your Supabase PostgreSQL database.
+
+services:
+  directus:
+    image: directus/directus:latest
+    ports:
+      - "8055:8055"
+    volumes:
+      # This volume is still useful for storing file uploads
+      - ./uploads:/directus/uploads
+    environment:
+      # These keys should be unique and secret for your project
+      KEY: "a_strong_random_key"
+      SECRET: "a_stronger_random_secret"
+
+      # --- Database Connection ---
+      # Set the client to PostgreSQL
+      DB_CLIENT: "pg"
+      
+      # Use the connection string from Supabase
+      # IMPORTANT: Replace [YOUR-PASSWORD] with your actual database password.
+      DB_CONNECTION_STRING: "postgresql://postgres.vgapdtojbtyzvalkswyd:2025-NXS-OilfieldIndex$@aws-0-us-west-1.pooler.supabase.com:5432/postgres"
+      # --- Admin User ---
+      # Set the default admin email and password for the new, empty database
+      ADMIN_EMAIL: "admin@example.com"
+      ADMIN_PASSWORD: "your-secure-admin-password"
+
